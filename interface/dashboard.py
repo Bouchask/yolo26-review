@@ -18,6 +18,7 @@ def main():
     
     # Model Selection
     model_path = st.sidebar.text_input("Model Path", "model/yolo26n.pt")
+    conf_threshold = st.sidebar.slider("Vectorizer Threshold (%)", 0, 100, 80) / 100.0
     source = st.sidebar.selectbox("Source", ["Webcam", "Video File"])
     video_path = 0 if source == "Webcam" else st.sidebar.file_uploader("Upload Video", type=["mp4", "avi"])
     
@@ -39,7 +40,8 @@ def main():
         tracker = IndustrialTracker(
             model_path=model_path,
             source=source_input,
-            log_file="interface/live_logs.csv"
+            log_file="interface/live_logs.csv",
+            conf_threshold=conf_threshold
         )
         tracker.run()
 
